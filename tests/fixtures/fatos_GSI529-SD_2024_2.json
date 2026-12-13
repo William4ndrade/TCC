@@ -1,0 +1,157 @@
+{
+ "versao": "2026-10-08.4",
+ "docente": "DOCENTE EXEMPLO",
+ "descartados": {},
+ "aulas_regulares": [
+  {
+   "dia_semana": "segunda",
+   "inicio": "13:10",
+   "fim": "14:50",
+   "trecho": "Aulas presenciais às Segundas-feiras e Quartas-feiras, das 13:10 às 14:50."
+  },
+  {
+   "dia_semana": "quarta",
+   "inicio": "13:10",
+   "fim": "14:50",
+   "trecho": "Aulas presenciais às Segundas-feiras e Quartas-feiras, das 13:10 às 14:50."
+  }
+ ],
+ "carga_declarada": [
+  {
+   "componente": "presencial",
+   "unidade": "horas_aula",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": 64,
+   "horas": null,
+   "descricao": null,
+   "trecho": "1 - Atividades (64 horas-aula) - Período de Oferta: 09/12/2024 à 12/05/2025"
+  },
+  {
+   "componente": "aae",
+   "unidade": "horas_aula",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": 8,
+   "horas": null,
+   "descricao": null,
+   "trecho": "2 - Atividades AAE (8 horas-aula)"
+  },
+  {
+   "componente": "teorica",
+   "unidade": "horas",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": null,
+   "horas": 60,
+   "descricao": null,
+   "trecho": "Teórica:      60       Prática: 0         Total:  60      Obrigatória:(X)      Optativa:( )"
+  }
+ ],
+ "carga_fora_da_soma": [],
+ "atendimento": [
+  {
+   "dia_semana": "quarta",
+   "inicio": "11:00",
+   "fim": "12:00",
+   "local": "sala\n       1A410,",
+   "presencial": true,
+   "somente_com_agendamento": false,
+   "trecho": "O atendimento aos alunos ocorrerá de forma presencial na Quarta-feira das 11h00 às 12:00, na sala\n       1A410, ou em outro horário mediante agendamento."
+  }
+ ],
+ "plataformas": [
+  {
+   "nome": "Microsoft Teams",
+   "forma_de_acesso": null,
+   "trecho": "Trabalhos disponibilizadas pelo Microsoft Teams, para estudo e aprofundamento no conteúdo."
+  },
+  {
+   "nome": "Microsoft Teams",
+   "forma_de_acesso": null,
+   "trecho": "O atendimento ao aluno poderá ser feito através de\n        contato por e-mail, ou por mensagem no Microsoft Teams."
+  }
+ ],
+ "atividades_avaliativas": [
+  {
+   "nome": "Seminário 1 - Entrega 03/02/2025; Apresentação 10/02 e 12/02",
+   "tipo": null,
+   "data": "03/02/2025",
+   "horario": null,
+   "pontos": 10,
+   "forma_entrega": "Entrega 03/02/2025; Apresentação 10/02 e 12/02",
+   "criterio_correcao": null,
+   "trecho": "1- Seminário 1 - Entrega 03/02/2025; Apresentação 10/02 e 12/02: Valor 10 pontos."
+  },
+  {
+   "nome": "Implementação de Sockets",
+   "tipo": null,
+   "data": "17/03",
+   "horario": null,
+   "pontos": 10,
+   "forma_entrega": "Entrega: 17/03",
+   "criterio_correcao": null,
+   "trecho": "2 - Implementação de Sockets Entrega: 17/03: Valor 10 pontos."
+  },
+  {
+   "nome": "Artigo + Seminário 2",
+   "tipo": null,
+   "data": "31/03",
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": "Entrega 31/03; Apresentação 31/03 e 02/04",
+   "criterio_correcao": null,
+   "trecho": "3 - Artigo + Seminário 2 - Entrega 31/03; Apresentação 31/03 e 02/04: Valor 20 pontos."
+  },
+  {
+   "nome": "Implementação e Apresentação de um Sistema Distribuído",
+   "tipo": null,
+   "data": "28/04",
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": "Entrega 28/04; Apresentação 28/04 e 30/04",
+   "criterio_correcao": null,
+   "trecho": "4 - Implementação e Apresentação de um Sistema Distribuído - Entrega 28/04; Apresentação 28/04 e\n        30/04: Valor 20 pontos."
+  },
+  {
+   "nome": "Outros trabalhos e exercícios de aula",
+   "tipo": null,
+   "data": null,
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": "Outros trabalhos e exercícios de aula",
+   "criterio_correcao": null,
+   "trecho": "Outros trabalhos e exercícios de aula: Valor total 20 pontos"
+  },
+  {
+   "nome": "Participação, Pontualidade e Assiduidade",
+   "tipo": null,
+   "data": null,
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": "Participação, Pontualidade e Assiduidade",
+   "criterio_correcao": null,
+   "trecho": "Participação, Pontualidade e Assiduidade: valor total: 20 pontos"
+  }
+ ],
+ "recuperacao": [
+  {
+   "descricao": "Avaliação de recuperação",
+   "data": "(07/05/2025).",
+   "horario": null,
+   "pontos": null,
+   "uso_na_nota_final": "nao_informado",
+   "trecho_uso_na_nota": null,
+   "trecho": "Avaliação de recuperação: Será realizada uma avaliação de recuperação para os alunos que não tenham\n         atingido 60 pontos na disciplina e que estejam com frequência mínima de 75%. A avaliação de\n        recuperação engloba todo o conteúdo do semestre, será realizada no dia (07/05/2025)."
+  }
+ ],
+ "regra_nota_final": "A soma dos valores das atividades de avaliação totaliza 100 pontos.",
+ "cronograma": {
+  "existe": false,
+  "discrimina_conteudo_por_aula": false,
+  "trecho": null
+ },
+ "validacao": [],
+ "proveniencia": {
+  "modelo": "gpt-5.4-nano-2026-03-17",
+  "cache": false,
+  "versao_extracao": "2026-10-08.4"
+ }
+}

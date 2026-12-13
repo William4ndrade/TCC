@@ -1,0 +1,153 @@
+{
+ "versao": "2026-10-08.4",
+ "docente": "Docente Exemplo",
+ "descartados": {},
+ "aulas_regulares": [
+  {
+   "dia_semana": "segunda",
+   "inicio": "14:50",
+   "fim": "16:50",
+   "trecho": "Aulas presenciais às Segundas-feiras das 14:50 às 16:50 e Quintas-feiras, das 13:10 às 14:50."
+  },
+  {
+   "dia_semana": "quinta",
+   "inicio": "13:10",
+   "fim": "14:50",
+   "trecho": "Aulas presenciais às Segundas-feiras das 14:50 às 16:50 e Quintas-feiras, das 13:10 às 14:50."
+  }
+ ],
+ "carga_declarada": [
+  {
+   "componente": "presencial",
+   "unidade": "horas_aula",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": 64,
+   "horas": null,
+   "descricao": null,
+   "trecho": "1 - Atividades (64 horas-aula) - Período de Oferta: 09/12/2024 à 12/05/2025"
+  },
+  {
+   "componente": "aae",
+   "unidade": "horas_aula",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": 8,
+   "horas": null,
+   "descricao": null,
+   "trecho": "2 - Atividades AAE (8 horas-aula)"
+  },
+  {
+   "componente": "total",
+   "unidade": "horas",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": null,
+   "horas": 60,
+   "descricao": null,
+   "trecho": "Carga Horária:                                 Natureza:\n              Teórica:      30       Prática: 30        Total:  60      Obrigatória:(X)     Optativa:( )"
+  },
+  {
+   "componente": "teorica",
+   "unidade": "horas",
+   "repete_quantidade_ja_listada": false,
+   "horas_aula": null,
+   "horas": 30,
+   "descricao": null,
+   "trecho": "Carga Horária:                                 Natureza:\n              Teórica:      30       Prática: 30        Total:  60      Obrigatória:(X)     Optativa:( )"
+  }
+ ],
+ "carga_fora_da_soma": [],
+ "atendimento": [
+  {
+   "dia_semana": "quarta",
+   "inicio": "11:00",
+   "fim": "12:00",
+   "local": "sala 1A410",
+   "presencial": true,
+   "somente_com_agendamento": false,
+   "trecho": "O atendimento aos alunos ocorrerá de forma presencial na Quarta-feira das 11h00 às 12:00, na sala\n       1A410, ou em outro horário mediante agendamento."
+  }
+ ],
+ "plataformas": [
+  {
+   "nome": "Microsoft Teams",
+   "forma_de_acesso": null,
+   "trecho": "Trabalhos disponibilizadas pelo Microsoft Teams, para estudo e aprofundamento no conteúdo."
+  }
+ ],
+ "atividades_avaliativas": [
+  {
+   "nome": "1- Complexidade",
+   "tipo": null,
+   "data": "03/02 à 10/02",
+   "horario": null,
+   "pontos": 5,
+   "forma_entrega": null,
+   "criterio_correcao": null,
+   "trecho": "1- Complexidade 03/02 à 10/02: Valor total 5 pontos."
+  },
+  {
+   "nome": "2 - Busca e Compressão",
+   "tipo": null,
+   "data": "13/02 à 27/02",
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": null,
+   "criterio_correcao": null,
+   "trecho": "2 - Busca e Compressão 13/02 à 27/02: Valor total 20 pontos."
+  },
+  {
+   "nome": "3 - Grafos",
+   "tipo": null,
+   "data": "10/03 à 10/04",
+   "horario": null,
+   "pontos": 35,
+   "forma_entrega": null,
+   "criterio_correcao": null,
+   "trecho": "3 - Grafos 10/03 à 10/04: Valor total 35 pontos."
+  },
+  {
+   "nome": "4 - Projeto de Algoritmos",
+   "tipo": null,
+   "data": "14/04 à 28/04",
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": null,
+   "criterio_correcao": null,
+   "trecho": "4 - Projeto de Algoritmos 14/04 à 28/04: Valor total 20 pontos."
+  },
+  {
+   "nome": "Participação, Pontualidade e Assiduidade",
+   "tipo": null,
+   "data": null,
+   "horario": null,
+   "pontos": 20,
+   "forma_entrega": null,
+   "criterio_correcao": null,
+   "trecho": "Participação, Pontualidade e Assiduidade: valor total: 20 pontos"
+  }
+ ],
+ "recuperacao": [
+  {
+   "descricao": "Avaliação de recuperação",
+   "data": "08/05/2025",
+   "horario": null,
+   "pontos": null,
+   "uso_na_nota_final": "nao_informado",
+   "trecho_uso_na_nota": null,
+   "trecho": "Avaliação de recuperação: Será realizada uma avaliação de recuperação para os alunos que não tenham\n         atingido 60 pontos na disciplina e que estejam com frequência mínima de 75%. A avaliação de\n         recuperação engloba todo o conteúdo do semestre, será realizada no dia (08/05/2025)."
+  }
+ ],
+ "regra_nota_final": "A soma dos valores das atividades de avaliação totaliza 100 pontos.",
+ "cronograma": {
+  "existe": true,
+  "discrimina_conteudo_por_aula": false,
+  "trecho": "Os trabalhos que comporão a\n        avaliação estarão divididos nos seguintes tópicos:\n\n\n        1- Complexidade 03/02 à 10/02: Valor total 5 pontos.\n\n       2 - Busca e Compressão 13/02 à 27/02: Valor total 20 pontos.\n\n       3 - Grafos 10/03 à 10/04: Valor total 35 pontos.\n\n       4 - Projeto de Algoritmos 14/04 à 28/04: Valor total 20 pontos."
+ },
+ "validacao": [
+  "plataformas.forma_de_acesso não fala de acesso: Trabalhos disponibilizadas pelo Microsoft Teams, para estudo e aprofundamento no"
+ ],
+ "proveniencia": {
+  "modelo": "gpt-5.4-nano-2026-03-17",
+  "cache": false,
+  "versao_extracao": "2026-10-08.4"
+ }
+}

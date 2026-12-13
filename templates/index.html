@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agente de Análise de Planos de Ensino com IA, RAG e múltiplos provedores de LLM">
+    <title>Agente de Análise | TCC</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography,forms"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                },
+            },
+        };
+</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+    <style type="text/tailwindcss">
+        @layer base {
+            html, body { @apply h-full; }
+            body { @apply bg-white text-zinc-900 antialiased; }
+        }
+
+        @layer components {
+
+            .status-dot {
+                @apply inline-block w-2 h-2 rounded-full bg-zinc-300 transition-colors;
+            }
+            .status-dot.connected { @apply bg-emerald-500; }
+
+            .model-select {
+                @apply text-xs px-2.5 py-1.5 rounded-md border border-zinc-200 bg-white
+                       hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-200
+                       max-w-[160px] truncate cursor-pointer;
+            }
+
+            .btn {
+                @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium
+                       text-zinc-700 bg-white border border-zinc-200
+                       hover:bg-zinc-50 transition
+                       disabled:opacity-50 disabled:cursor-not-allowed;
+            }
+            .btn-primary {
+                @apply bg-zinc-900 text-white border-zinc-900 hover:bg-zinc-800;
+            }
+
+            .message { @apply flex gap-3 py-5 items-start; }
+            .message-avatar {
+                @apply flex-shrink-0 w-8 h-8 rounded-full bg-zinc-100
+                       flex items-center justify-center text-sm;
+            }
+            .message-body { @apply flex-1 min-w-0; }
+            .message-role { @apply text-xs font-medium text-zinc-500 mb-1; }
+            .message-content {
+                @apply text-zinc-800 leading-relaxed prose prose-sm max-w-none prose-zinc
+                       prose-p:my-2 prose-headings:font-semibold prose-headings:text-zinc-900
+                       prose-headings:mt-5 prose-headings:mb-2
+                       prose-li:my-0.5 prose-strong:text-zinc-900
+                       prose-code:text-indigo-700 prose-code:bg-indigo-50 prose-code:rounded
+                       prose-code:px-1 prose-code:py-0.5 prose-code:text-[0.85em]
+                       prose-code:before:content-none prose-code:after:content-none
+                       prose-pre:bg-zinc-900 prose-pre:text-zinc-100 prose-pre:text-xs;
+            }
+
+            .message-user { @apply flex-row-reverse; }
+            .message-user .message-avatar { @apply bg-indigo-600 text-white; }
+            .message-user .message-role { @apply hidden; }
+            .message-user .message-body { @apply flex flex-col items-end; }
+            .message-user .message-content {
+                @apply bg-zinc-100 rounded-2xl px-4 py-2.5 max-w-[85%]
+                       prose-p:my-0;
+            }
+
+            .typing-indicator { @apply inline-flex items-center gap-1 py-1; }
+            .typing-indicator span {
+                @apply w-1.5 h-1.5 rounded-full bg-zinc-400 inline-block;
+                animation: typing 1.3s infinite ease-in-out;
+            }
+            .typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+            .typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+            @keyframes typing {
+                0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+                30% { opacity: 1; transform: translateY(-2px); }
+            }
+
+            .system-message { @apply flex justify-center my-2; }
+            .system-message-content {
+                @apply text-xs text-zinc-500 bg-zinc-50 px-3 py-1 rounded-full
+                       border border-zinc-200;
+            }
+            .system-message-content.success {
+                @apply text-emerald-700 bg-emerald-50 border-emerald-200;
+            }
+            .system-message-content.error {
+                @apply text-red-700 bg-red-50 border-red-200;
+            }
+
+            .welcome {
+                @apply flex flex-col items-center justify-center text-center px-4
+                       min-h-[calc(100vh-240px)];
+            }
+            .welcome-icon { @apply text-5xl mb-4; }
+            .welcome h2 { @apply text-2xl font-semibold text-zinc-900 mb-3; }
+            .welcome p { @apply text-zinc-600 max-w-md mb-8 leading-relaxed; }
+            .welcome-actions { @apply flex flex-wrap gap-2 justify-center; }
+            .welcome-chip {
+                @apply px-4 py-2 rounded-full border border-zinc-200 text-sm text-zinc-700
+                       hover:bg-zinc-50 hover:border-zinc-300 transition cursor-pointer;
+            }
+
+            .rag-badge {
+                @apply inline-flex text-xs px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-600
+                       border border-zinc-200 mb-2 mr-2;
+            }
+            .rag-badge.info { @apply bg-indigo-50 text-indigo-700 border-indigo-200; }
+            .rag-badge.orient { @apply bg-amber-50 text-amber-800 border-amber-200; }
+
+            .ficha-card {
+                @apply flex items-center gap-3 p-3 rounded-lg border border-zinc-200
+                       bg-white hover:border-zinc-300 transition mb-2;
+            }
+            .ficha-card-info { @apply flex-1 min-w-0; }
+            .ficha-card-subject { @apply font-medium text-sm text-zinc-900 truncate; }
+            .ficha-card-meta {
+                @apply text-xs text-zinc-500 flex gap-2 mt-0.5 flex-wrap;
+            }
+            .ficha-card-delete {
+                @apply text-zinc-400 hover:text-red-600 hover:bg-red-50 p-1.5 rounded
+                       transition cursor-pointer;
+            }
+            .ficha-empty {
+                @apply text-sm text-zinc-500 text-center py-8 border border-dashed
+                       border-zinc-200 rounded-lg;
+            }
+            .ficha-divider { @apply h-px bg-zinc-200 my-5; }
+
+            .error-box {
+                @apply flex gap-3 p-4 rounded-lg bg-red-50 border border-red-200 text-red-900;
+            }
+            .error-icon { @apply text-xl flex-shrink-0; }
+            .error-body { @apply flex-1 min-w-0; }
+            .error-title { @apply font-semibold mb-1; }
+            .error-msg { @apply text-sm; }
+            .error-extra { @apply mt-3 text-sm; }
+            .error-extra ul { @apply list-disc pl-5 mt-1 space-y-0.5; }
+
+            .message-content .md-table {
+                @apply w-full border-collapse border border-zinc-200 text-sm my-3 table-fixed;
+            }
+            .message-content .md-table th,
+            .message-content .md-table td {
+                @apply border border-zinc-200 px-3 py-2 text-left align-top break-words;
+                overflow-wrap: anywhere;
+            }
+            .message-content .md-table th {
+                @apply bg-zinc-50 font-semibold text-zinc-700 text-xs uppercase tracking-wide;
+            }
+            .message-content .md-table thead th:nth-child(1) { width: 22%; }
+            .message-content .md-table thead th:nth-child(2) { width: 22%; }
+
+            .sidebar-overlay {
+                @apply fixed inset-0 bg-black/30 z-40 opacity-0 pointer-events-none
+                       transition-opacity duration-200;
+            }
+            .sidebar-overlay.active { @apply opacity-100 pointer-events-auto; }
+            .sidebar {
+                @apply fixed top-0 right-0 h-full w-[420px] max-w-[92vw] bg-white
+                       border-l border-zinc-200 shadow-xl z-50
+                       transform translate-x-full transition-transform duration-200
+                       flex flex-col;
+            }
+            .sidebar.active { @apply translate-x-0; }
+            .sidebar-header {
+                @apply flex items-center justify-between px-5 py-4 border-b border-zinc-200;
+            }
+            .sidebar-header h3 { @apply text-base font-semibold text-zinc-900; }
+            .sidebar-close {
+                @apply w-8 h-8 rounded-md text-zinc-500 hover:bg-zinc-100
+                       flex items-center justify-center cursor-pointer transition;
+            }
+            .sidebar-content {
+                @apply flex-1 overflow-y-auto px-5 py-5;
+            }
+            .sidebar-content h4 {
+                @apply text-sm font-semibold text-zinc-700 mt-1 mb-3;
+            }
+
+            .ficha-form { @apply space-y-2; }
+            .ficha-input {
+                @apply block w-full px-3 py-2 rounded-md border border-zinc-300 text-sm
+                       bg-white placeholder-zinc-400
+                       focus:outline-none focus:ring-2 focus:ring-indigo-500/40
+                       focus:border-indigo-500
+                       disabled:bg-zinc-50 disabled:text-zinc-400 disabled:cursor-not-allowed;
+            }
+            .ficha-upload-row { @apply flex gap-2; }
+            .ficha-upload-btn { @apply flex-1 justify-center; }
+            .ficha-selected-file {
+                @apply text-xs text-zinc-500 mt-1 min-h-[1em] truncate;
+            }
+            .ficha-submit-btn { @apply w-full mt-3 justify-center; }
+            .ficha-list { @apply mt-1; }
+            .file-input { @apply hidden; }
+
+            .modal-overlay {
+                @apply fixed inset-0 bg-black/50 z-[60] hidden items-center justify-center p-4
+                       backdrop-blur-[2px];
+            }
+            .modal-overlay.active { @apply flex; }
+            .modal {
+                @apply bg-white rounded-2xl shadow-2xl w-full max-w-xl
+                       overflow-hidden flex flex-col max-h-[90vh];
+            }
+            .modal-header {
+                @apply flex items-center justify-between px-6 py-4 border-b border-zinc-200;
+            }
+            .modal-header h3 { @apply text-base font-semibold text-zinc-900; }
+            .modal-close {
+                @apply w-8 h-8 rounded-md text-zinc-500 hover:bg-zinc-100
+                       flex items-center justify-center cursor-pointer transition;
+            }
+            .modal-body {
+                @apply px-6 py-5 space-y-3 overflow-y-auto;
+            }
+            .modal-footer {
+                @apply flex justify-end gap-2 px-6 py-4 border-t border-zinc-200 bg-zinc-50;
+            }
+            .modal-label {
+                @apply block text-sm font-medium text-zinc-700 mb-1.5;
+            }
+            .modal-hint {
+                @apply text-sm text-zinc-500 leading-relaxed;
+            }
+            .system-prompt-textarea {
+                @apply font-mono text-xs leading-relaxed;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-zinc-200">
+        <div class="flex items-center justify-between gap-3 px-4 sm:px-6 h-14 max-w-6xl mx-auto">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="text-xl">🤖</div>
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="font-semibold text-zinc-900 text-sm truncate">Agente de Análise</span>
+                    <span class="status-dot" id="statusDot" title="Status do provedor"></span>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <select class="model-select" id="providerSelect" title="Provedor de LLM">
+                    <option value="">Carregando...</option>
+                </select>
+                <select class="model-select hidden sm:block" id="modelSelect" title="Modelo">
+                    <option value="">—</option>
+                </select>
+                <div class="flex items-center gap-1 ml-0.5">
+                    <button class="btn" id="fichasBtn" title="Gerenciar fichas">
+                        📋<span class="hidden lg:inline">Fichas</span>
+                    </button>
+                    <button class="btn" id="orientacoesBtn" title="Gerenciar orientações">
+                        📜<span class="hidden lg:inline">Orientações</span>
+                    </button>
+                    <button class="btn" id="systemBtn" title="Configurar agente">
+                        ⚙️<span class="hidden lg:inline">Agente</span>
+                    </button>
+                    <a class="btn" href="/verificar" title="Verificação por achado (v2)">
+                        ✅<span class="hidden lg:inline">Verificar</span>
+                    </a>
+                    <a class="btn" href="/admin" title="Painel de administração">
+                        🛠️<span class="hidden lg:inline">Admin</span>
+                    </a>
+                    <button class="btn hidden sm:inline-flex" id="clearBtn" title="Limpar chat">🗑️</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="fichasSidebar">
+        <div class="sidebar-header">
+            <h3>📋 Fichas por Matéria</h3>
+            <button class="sidebar-close" id="fichasSidebarClose" aria-label="Fechar">✕</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="ficha-form">
+                <h4>Cadastrar nova ficha</h4>
+                <input type="text" class="ficha-input" id="fichaSubject"
+                    placeholder="Nome da matéria (ex: Cálculo I)">
+                <div class="ficha-upload-row">
+                    <input type="file" class="file-input" id="fichaFile" accept=".txt,.pdf,.md,.csv,.json,.xlsx">
+                    <button class="btn ficha-upload-btn" id="fichaUploadBtn">
+                        📎 Selecionar arquivo
+                    </button>
+                </div>
+                <div class="ficha-selected-file" id="fichaSelectedFile"></div>
+                <button class="btn btn-primary ficha-submit-btn" id="fichaSubmitBtn" disabled>
+                    Cadastrar Ficha
+                </button>
+            </div>
+
+            <div class="ficha-divider"></div>
+
+            <h4>Fichas cadastradas</h4>
+            <div class="ficha-list" id="fichaList">
+                <div class="ficha-empty">Nenhuma ficha cadastrada ainda.</div>
+            </div>
+        </div>
+    </aside>
+
+    <aside class="sidebar" id="orientacoesSidebar">
+        <div class="sidebar-header">
+            <h3>📜 Orientações</h3>
+            <button class="sidebar-close" id="orientacoesSidebarClose" aria-label="Fechar">✕</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="ficha-form">
+                <h4>Cadastrar nova orientação</h4>
+                <input type="text" class="ficha-input" id="orientacaoTitle"
+                    placeholder="Título (ex: Instruções para Plano de Ensino)">
+                <select class="ficha-input" id="orientacaoTipo">
+                    <option value="faculdade">Faculdade (vale para todos os cursos)</option>
+                    <option value="curso">Curso (específica de um curso)</option>
+                </select>
+                <input type="text" class="ficha-input" id="orientacaoCurso"
+                    placeholder="Curso (ex: BSI) — só para tipo 'curso'" disabled>
+                <input type="text" class="ficha-input" id="orientacaoDescription"
+                    placeholder="Descrição opcional">
+                <div class="ficha-upload-row">
+                    <input type="file" class="file-input" id="orientacaoFile"
+                        accept=".txt,.pdf,.md,.csv,.json,.xlsx">
+                    <button class="btn ficha-upload-btn" id="orientacaoUploadBtn">
+                        📎 Selecionar arquivo
+                    </button>
+                </div>
+                <div class="ficha-selected-file" id="orientacaoSelectedFile"></div>
+                <button class="btn btn-primary ficha-submit-btn" id="orientacaoSubmitBtn" disabled>
+                    Cadastrar Orientação
+                </button>
+            </div>
+
+            <div class="ficha-divider"></div>
+
+            <h4>Orientações cadastradas</h4>
+            <div class="ficha-list" id="orientacaoList">
+                <div class="ficha-empty">Nenhuma orientação cadastrada ainda.</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="analyzeModalOverlay">
+        <div class="modal" id="analyzeModal">
+            <div class="modal-header">
+                <h3>🔍 Analisar Plano de Ensino</h3>
+                <button class="modal-close" id="analyzeModalClose" aria-label="Fechar">✕</button>
+            </div>
+            <div class="modal-body">
+                <label class="modal-label">Plano de Ensino</label>
+                <div class="ficha-upload-row">
+                    <input type="file" class="file-input" id="analyzeFileInput"
+                        accept=".txt,.pdf,.md,.csv,.json,.xlsx">
+                    <button class="btn ficha-upload-btn" id="analyzeFileBtn">
+                        📄 Selecionar plano
+                    </button>
+                </div>
+                <div class="ficha-selected-file" id="analyzeSelectedFile"></div>
+                <div class="scope-hint" id="analysisScopeHint" hidden></div>
+                <label class="modal-label" for="analysisSemester">Semestre do plano</label>
+                <input class="form-input" id="analysisSemester" placeholder="Ex.: 2024/2" pattern="20[0-9]{2}/[12]">
+                <label class="modal-label" for="analysisCourse">Curso</label>
+                <input class="form-input" id="analysisCourse" placeholder="Ex.: BSI">
+                <label class="modal-label" for="analysisCampus">Campus (opcional)</label>
+                <input class="form-input" id="analysisCampus" placeholder="Ex.: Santa Mônica">
+                <label class="modal-label" for="analysisCurriculum">Currículo (opcional)</label>
+                <input class="form-input" id="analysisCurriculum" placeholder="Ex.: 2022/2">
+                <label class="modal-label" for="analysisMode">Leitura do documento</label>
+                <select class="form-input" id="analysisMode">
+                    <option value="text">Texto do documento</option>
+                    <option value="multimodal">PDF com leitura visual (OpenAI)</option>
+                </select>
+                <p class="modal-hint">A leitura visual também envia as páginas ao provedor e pode consumir mais tokens. Regras sem contexto suficiente ficam pendentes de revisão.</p>
+                <p class="modal-hint">
+                    O sistema identifica automaticamente a ficha da disciplina
+                    e o curso a partir do conteúdo do plano. Certifique-se
+                    de que a ficha correspondente já está cadastrada.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="analyzeModalCancel">Cancelar</button>
+                <button class="btn btn-primary" id="analyzeModalSubmit" disabled>Analisar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="systemModalOverlay">
+        <div class="modal" id="systemModal">
+            <div class="modal-header">
+                <h3>⚙️ Configuração do Agente</h3>
+                <button class="modal-close" id="systemModalClose" aria-label="Fechar">✕</button>
+            </div>
+            <div class="modal-body">
+                <label class="modal-label">System Prompt</label>
+                <textarea class="ficha-input system-prompt-textarea" id="systemPromptText"
+                    rows="12"></textarea>
+                <label class="modal-label">Temperature</label>
+                <input type="number" class="ficha-input" id="systemTemperature" step="0.1" min="0" max="2"
+                    value="0.3">
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="systemModalCancel">Cancelar</button>
+                <button class="btn btn-primary" id="systemModalSubmit">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="pb-44">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6" id="chatArea">
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">🤖</div>
+                <h2>Agente de Análise de Planos de Ensino</h2>
+                <p>Cadastre fichas + orientações, depois envie um plano pra análise estruturada de conformidade.
+                    Perguntas rápidas também são bem-vindas.</p>
+                <div class="welcome-actions">
+                    <button class="welcome-chip">💡 O que você pode fazer?</button>
+                    <button class="welcome-chip">📋 Como cadastrar uma ficha?</button>
+                    <button class="welcome-chip" id="welcomeAnalyze">🔍 Analisar plano de ensino</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-gradient-to-t from-white via-white to-transparent pb-4 pt-8 px-4 sm:px-6 pointer-events-none">
+        <div class="max-w-3xl mx-auto pointer-events-auto">
+            <div class="flex items-end gap-1 bg-white rounded-2xl border border-zinc-300 shadow-sm focus-within:border-zinc-400 focus-within:ring-2 focus-within:ring-zinc-200/60 transition px-2 py-1.5">
+                <button class="p-2 text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100 rounded-lg transition text-lg leading-none"
+                    id="analyzeBtn" title="Analisar plano de ensino" aria-label="Analisar plano">🔍</button>
+                <textarea class="flex-1 resize-none border-0 focus:ring-0 focus:outline-none py-2.5 px-1 text-sm bg-transparent placeholder-zinc-400 max-h-32 leading-relaxed"
+                    id="chatInput" placeholder="Digite sua mensagem..." rows="1"></textarea>
+                <button class="p-2 bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition text-sm leading-none disabled:opacity-40 disabled:cursor-not-allowed"
+                    id="sendBtn" title="Enviar" aria-label="Enviar">➤</button>
+            </div>
+            <div class="text-center text-[11px] text-zinc-400 mt-2">
+                O assistente pode cometer erros. Verifique informações importantes.
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

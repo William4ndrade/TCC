@@ -1,0 +1,34 @@
+{
+  "FACOM33101-AP-1": {
+    "file": "BSIMC_2024_2_API_Preliminar.pdf",
+    "subject": "Algoritmos E Programacao I"
+  },
+  "GSI529-SD": {
+    "file": "BSIMC_2024_2_SD_Preliminar.pdf",
+    "subject": "Sistemas Distribuidos 0"
+  },
+  "FACOM33407-ED2": {
+    "file": "BSIMC_2024_2_EDII_Preliminar.pdf",
+    "subject": "Estrutura De Dados Ii"
+  },
+  "FACOM31703-TCC1": {
+    "file": "BSIMC_2024_2_TCC1_Preliminar.pdf",
+    "subject": "Trabalho De Conclusao De Curso 1"
+  },
+  "FACOM39031-TECD": {
+    "file": "BSIMC_2024_2_TECD_Preliminar.pdf",
+    "subject": "Topicos Especiais Em Ciencia De Dados"
+  },
+  "FACOM33408-POO2": {
+    "file": "BSIMC_2024_2_POO2_Preliminar.pdf",
+    "subject": "Programacao Orientada A Objetos Ii"
+  },
+  "FACOM33106-PSI": {
+    "file": "BSIMC_2024_2_PSI_Preliminar.pdf",
+    "subject": "Profissao Em Sistemas De Informacao 0"
+  },
+  "GSI517-Est.": {
+    "file": "BSIMC_2024_2_Estatística_Preliminar.pdf",
+    "subject": "Estatistica 0"
+  }
+}

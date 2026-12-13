@@ -1,0 +1,512 @@
+{
+ "descricao": "Catálogo inicial de verificações atômicas do BSI-MC 2024/2. Cada trecho em 'fontes' é cópia literal de uma orientação cadastrada (validada no cadastro). 'reviewed' fica false até conferência humana.",
+ "fontes_alias": {
+  "checklist": "78232719a895",
+  "instrucoes": "2af6ccc86213",
+  "abnt_requisito": "bd83cd15-7f33-4e90-9ddd-38349d70f61b"
+ },
+ "comum": {
+  "course": "BSI",
+  "valid_from": "2024/2",
+  "valid_to": "2024/2",
+  "reviewed": false,
+  "version": "2024/2 — catálogo inicial v2 (2026-09-26, rev. 3)"
+ },
+ "verificacoes": [
+  {
+   "codigo": "normas_citadas",
+   "titulo": "Resoluções citadas estão atualizadas",
+   "criterio": "Identificação",
+   "verificador": "normas_citadas",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "As resoluções referenciadas estão atualizadas (tanto no campo observações quanto nas demais seções do plano de ensino)?"
+    }
+   ]
+  },
+  {
+   "codigo": "campos_identificacao",
+   "titulo": "Identificação conforme a ficha",
+   "criterio": "Identificação",
+   "verificador": "campos_identificacao",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Componente curricular (nome da disciplina), unidade ofertante, código da disciplina, período/série, carga horária em horas efetivas do relógio (teórica, prática e total) e natureza (obrigatória ou optativa) são fornecidas em conformidade com a ficha da disciplina disponibilizada na página do curso."
+    }
+   ]
+  },
+  {
+   "codigo": "ementa_ficha",
+   "titulo": "Ementa igual à ficha",
+   "criterio": "Ementa",
+   "verificador": "texto_ficha",
+   "parametros": {
+    "secoes": {
+     "ementa": "igual"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "O texto da ementa foi copiado da ficha da disciplina disponibilizada na página do curso?"
+    }
+   ]
+  },
+  {
+   "codigo": "justificativa_preenchida",
+   "titulo": "Justificativa preenchida",
+   "criterio": "Justificativa",
+   "verificador": "secao_preenchida",
+   "parametros": {
+    "secoes": [
+     "justificativa"
+    ]
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "A justificativa foi devidamente preenchida?"
+    }
+   ]
+  },
+  {
+   "codigo": "objetivos_ficha",
+   "titulo": "Objetivos conforme a ficha",
+   "criterio": "Objetivos",
+   "verificador": "texto_ficha",
+   "parametros": {
+    "secoes": {
+     "objetivos": "igual"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Os objetivos geral e específico foram preenchidos e estão em conformidade com o texto especificado na ficha da disciplina?"
+    }
+   ]
+  },
+  {
+   "codigo": "programa_ficha",
+   "titulo": "Programa contém todos os tópicos da ficha",
+   "criterio": "Programa",
+   "verificador": "texto_ficha",
+   "parametros": {
+    "secoes": {
+     "programa": "contem"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "todos os tópicos constantes no programa da ficha da disciplina precisam estar presentes, mesmo que em ordem diferente."
+    }
+   ]
+  },
+  {
+   "codigo": "integralizacao_carga_horaria",
+   "titulo": "Integralização da carga horária no calendário",
+   "criterio": "Metodologia (organização das aulas)",
+   "verificador": "integralizacao_carga_horaria",
+   "parametros": {
+    "tabela_aae": [
+     [
+      30,
+      36,
+      6
+     ],
+     [
+      45,
+      54,
+      9
+     ],
+     [
+      60,
+      72,
+      12
+     ]
+    ],
+    "periodos": [
+     [
+      "09 de dezembro de 2024",
+      "20 de dezembro de 2024"
+     ],
+     [
+      "03 de fevereiro de 2025",
+      "12/05/2025"
+     ]
+    ],
+    "feriados": [
+     "03/03/2025",
+     "04/03/2025",
+     "05/03/2025",
+     "18/04/2025",
+     "19/04/2025",
+     "21/04/2025",
+     "01/05/2025"
+    ]
+   },
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "É necessário prever a totalidade da carga horária da disciplina no plano de ensino com atividades presenciais, de acordo com o horário aprovado pelo Colegiado de Curso, e a complementação necessária com aulas extras ou outras AAEs."
+    },
+    {
+     "source_id": "checklist",
+     "quote": "quando necessário, a descrição da estratégia para a complementação da carga horária mínima (atividades extras) nos semestres com calendário reduzido"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "Carga horária da disciplina em horas Carga horária da disciplina em horas-aula Carga horária máxima de AAE em horas-aula 30 36 6 45 54 9 60 72 12"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "Período letivo 2024/2: 09 de dezembro de 2024 a 20 de dezembro de 2024, e de 03 de fevereiro de 2025 a 12 de fevereiro de 2025"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "precisam ser finalizadas até o último dia letivo, 12/05/2025, incluindo atividades de recuperação."
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "• 03/03/2025 (Segunda-feira) – Recesso • 04/03/2025 (Terça-feira) – Feriado: Carnaval"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "• 05/03/2025 (Quarta-feira) – Quarta-Feira de Cinzas • 18/04/2025 (Sexta-feira) – Feriado: Sexta-feira santa • 19/04/2025 (Sábado) – Recesso • 21/04/2025 (Segunda-feira) – Feriado: Tiradentes • 01/05/2025 (Quinta-feira) – Feriado"
+    }
+   ]
+  },
+  {
+   "codigo": "aae_maximo",
+   "titulo": "AAE dentro do máximo aprovado",
+   "criterio": "Metodologia (organização das aulas)",
+   "verificador": "aae_maximo",
+   "parametros": {
+    "tabela_aae": [
+     [
+      30,
+      36,
+      6
+     ],
+     [
+      45,
+      54,
+      9
+     ],
+     [
+      60,
+      72,
+      12
+     ]
+    ]
+   },
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "Carga horária da disciplina em horas Carga horária da disciplina em horas-aula Carga horária máxima de AAE em horas-aula 30 36 6 45 54 9 60 72 12"
+    }
+   ]
+  },
+  {
+   "codigo": "detalhamento_carga_pratica",
+   "titulo": "Metodologia discrimina a carga prática",
+   "criterio": "Metodologia (organização das aulas)",
+   "verificador": "detalhamento_carga_pratica",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "Detalhamento da carga horária da disciplina: quantas horas-aula presenciais, previsão de aulas extras presenciais, previsão de atividades acadêmicas extras em outros formatos, carga horária prática etc."
+    }
+   ]
+  },
+  {
+   "codigo": "datas_calendario",
+   "titulo": "Datas fora de feriados e dentro do período letivo",
+   "criterio": "Metodologia (Cronograma)",
+   "verificador": "datas_calendario",
+   "parametros": {
+    "periodos": [
+     [
+      "09 de dezembro de 2024",
+      "20 de dezembro de 2024"
+     ],
+     [
+      "03 de fevereiro de 2025",
+      "12/05/2025"
+     ]
+    ],
+    "feriados": [
+     "03/03/2025",
+     "04/03/2025",
+     "05/03/2025",
+     "18/04/2025",
+     "19/04/2025",
+     "21/04/2025",
+     "01/05/2025"
+    ],
+    "ultimo_dia": "12/05/2025"
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "As datas apresentadas no cronograma não podem coincidir com feriado ou ponto facultativo"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "Período letivo 2024/2: 09 de dezembro de 2024 a 20 de dezembro de 2024, e de 03 de fevereiro de 2025 a 12 de fevereiro de 2025"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "precisam ser finalizadas até o último dia letivo, 12/05/2025, incluindo atividades de recuperação."
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "• 03/03/2025 (Segunda-feira) – Recesso • 04/03/2025 (Terça-feira) – Feriado: Carnaval"
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "• 05/03/2025 (Quarta-feira) – Quarta-Feira de Cinzas • 18/04/2025 (Sexta-feira) – Feriado: Sexta-feira santa • 19/04/2025 (Sábado) – Recesso • 21/04/2025 (Segunda-feira) – Feriado: Tiradentes • 01/05/2025 (Quinta-feira) – Feriado"
+    }
+   ]
+  },
+  {
+   "codigo": "cronograma_conteudo",
+   "titulo": "Cronograma discrimina o conteúdo",
+   "criterio": "Metodologia (Cronograma)",
+   "verificador": "cronograma_conteudo",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Apresenta o cronograma de atividades, descriminando o conteúdo abordado;"
+    }
+   ]
+  },
+  {
+   "codigo": "tdic_acesso",
+   "titulo": "TDIC com forma de acesso ou divulgação",
+   "criterio": "Metodologia (TDIC)",
+   "verificador": "tdic_acesso",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Descreve as TDIC (Tecnologia Digital de Informação e Comunicação) que serão utilizadas na disciplina, indicando a forma de acesso (ex: link e chave de inscrição) ou, pelo menos, descrevendo como será feita sua divulgação no início do semestre (ex: envio por e-mail)?"
+    }
+   ]
+  },
+  {
+   "codigo": "atendimento_completo",
+   "titulo": "Atendimento com dia, horário, local e 1 h semanal",
+   "criterio": "Metodologia (Atendimento)",
+   "verificador": "atendimento_completo",
+   "parametros": {
+    "horas_minimas": 1
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Deve estar reservada, pelo menos, uma hora relógio de atendimento presencial semanal. Além disso, deve-se especificar o dia(s) da semana, horário e local para o atendimento."
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "Atendimento ao discente: devem ser indicados dia(s) da semana, horário e local para o atendimento, e NÃO deve ser condicionado ao agendamento dos discentes."
+    }
+   ]
+  },
+  {
+   "codigo": "atendimento_total_docente",
+   "titulo": "Atendimento total do docente cobre todas as disciplinas",
+   "criterio": "Metodologia (Atendimento)",
+   "verificador": "atendimento_total_docente",
+   "parametros": {
+    "horas_minimas_por_disciplina": 1
+   },
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "Os horários de atendimento para disciplinas/turmas diferentes podem ser sobrepostos, desde que o total de horas de atendimento do docente atenda à exigência de pelo menos uma hora por disciplina/turma."
+    }
+   ]
+  },
+  {
+   "codigo": "atividades_avaliativas",
+   "titulo": "Atividades avaliativas descritas",
+   "criterio": "Avaliação (atividades avaliativas)",
+   "verificador": "atividades_avaliativas",
+   "gravidade": "observacao",
+   "parametros": {
+    "minimo_atividades": 2,
+    "elementos": {
+     "tipo": "tipo",
+     "data": "data",
+     "forma_entrega": "forma de entrega",
+     "criterio_correcao": "forma de avaliação",
+     "pontos": "pontuação"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "O plano prevê a realização de, pelo menos, duas atividades avaliativas distintas dentro do semestre letivo?"
+    },
+    {
+     "source_id": "checklist",
+     "quote": "Para cada atividade avaliativa deve-se apresentar, uma descrição contendo o tipo da atividade, a data e horário da aplicação, as formas de entrega e avaliação, e sua pontuação."
+    }
+   ]
+  },
+  {
+   "codigo": "pontuacao_avaliacoes",
+   "titulo": "100 pontos, nenhuma avaliação acima de 50",
+   "criterio": "Avaliação (atividades avaliativas)",
+   "verificador": "pontuacao_avaliacoes",
+   "parametros": {
+    "pontos_total": 100,
+    "pontos_max_por_atividade": 50
+   },
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "Para cada componente curricular serão distribuídos 100 (cem) pontos, em números inteiros, em avaliações parciais como forma de apuração do aproveitamento acadêmico."
+    },
+    {
+     "source_id": "instrucoes",
+     "quote": "Qualquer avaliação parcial não deverá ultrapassar 50 (cinquenta) pontos para cursos semestrais"
+    }
+   ]
+  },
+  {
+   "codigo": "recuperacao",
+   "titulo": "Recuperação de aprendizagem descrita",
+   "criterio": "Avaliação (recuperação de aprendizagem)",
+   "verificador": "recuperacao",
+   "parametros": {
+    "minimo_atividades": 1,
+    "elementos": {
+     "data": "data",
+     "uso_na_nota_final": "valor ou forma de uso no cálculo da nota final"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "O plano prevê a realização de, pelo menos, uma atividade de recuperação de aprendizagem dentro do semestre letivo?"
+    },
+    {
+     "source_id": "checklist",
+     "quote": "Para cada atividade de recuperação deve-se apresentar, uma descrição contendo o tipo da atividade, a data e horário da aplicação, as formas de entrega e avaliação, e sua pontuação."
+    },
+    {
+     "source_id": "checklist",
+     "quote": "Também deve-se apresentar como a(s) atividade(s) de recuperação será(ão) usada(s) no cálculo da nota final do aluno."
+    }
+   ]
+  },
+  {
+   "codigo": "atividades_horario",
+   "titulo": "Horário de aplicação das atividades avaliativas",
+   "criterio": "Avaliação (atividades avaliativas)",
+   "verificador": "atividades_avaliativas",
+   "gravidade": "observacao",
+   "parametros": {
+    "elementos": {
+     "horario": "horário"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Para cada atividade avaliativa deve-se apresentar, uma descrição contendo o tipo da atividade, a data e horário da aplicação, as formas de entrega e avaliação, e sua pontuação."
+    }
+   ]
+  },
+  {
+   "codigo": "recuperacao_horario",
+   "titulo": "Horário de aplicação da recuperação",
+   "criterio": "Avaliação (recuperação de aprendizagem)",
+   "verificador": "recuperacao",
+   "gravidade": "observacao",
+   "parametros": {
+    "elementos": {
+     "horario": "horário"
+    }
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "Para cada atividade de recuperação deve-se apresentar, uma descrição contendo o tipo da atividade, a data e horário da aplicação, as formas de entrega e avaliação, e sua pontuação."
+    }
+   ]
+  },
+  {
+   "codigo": "bibliografia_ficha",
+   "titulo": "Bibliografia igual à ficha",
+   "criterio": "Bibliografia",
+   "verificador": "bibliografia_ficha",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "instrucoes",
+     "quote": "As bibliografias básica e complementar estão iguais à ficha da disciplina?"
+    }
+   ]
+  },
+  {
+   "codigo": "bibliografia_destaque",
+   "titulo": "Destaque tipográfico dos títulos (ABNT)",
+   "criterio": "Bibliografia",
+   "verificador": "bibliografia_destaque",
+   "parametros": {},
+   "fontes": [
+    {
+     "requisito_id": "abnt_requisito",
+     "quote": "usa-se sublinhado, negrito ou itálico para destacar o título dos documentos (livros, folhetos, periódicos, entre outros), porém apenas uma destas três opções deve ser usada em todas as referências do trabalho"
+    }
+   ]
+  },
+  {
+   "codigo": "links_bibliografia",
+   "titulo": "Links da bibliografia acessíveis",
+   "criterio": "Bibliografia",
+   "verificador": "links_bibliografia",
+   "parametros": {},
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "A bibliografia digital, quando fornecida, pode ser acessada gratuitamente ou por meio de plataforma digital com contrato vigente com a UFU?"
+    }
+   ]
+  },
+  {
+   "codigo": "secoes_modelo",
+   "titulo": "Plano contém as seções do modelo",
+   "criterio": "Modelo do Plano",
+   "verificador": "secoes_modelo",
+   "parametros": {
+    "secoes": [
+     "identificacao",
+     "ementa",
+     "justificativa",
+     "objetivos",
+     "programa",
+     "metodologia",
+     "avaliacao",
+     "bibliografia"
+    ]
+   },
+   "fontes": [
+    {
+     "source_id": "checklist",
+     "quote": "O plano segue o modelo padrão definido pelo Colegiado do curso e disponibilizado no SEI?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 5002,
+    "debug": false,
+    "max_upload_mb": 25,
+    "allowed_extensions": [
+      ".pdf",
+      ".xlsx",
+      ".csv",
+      ".json",
+      ".md",
+      ".txt"
+    ],
+    "cors_origins": [
+      "http://localhost:5002",
+      "http://127.0.0.1:5002"
+    ],
+    "admin_token": ""
+  },
+  "providers": {
+    "default": "openai",
+    "items": {
+      "lm_studio": {
+        "base_url": "http://localhost:1234/v1",
+        "default_model": "meta-llama-3.1-8b-instruct"
+      },
+      "ollama": {
+        "base_url": "http://localhost:11434/v1",
+        "default_model": "llama3"
+      },
+      "openai": {
+        "api_key": "",
+        "default_model": "gpt-5.4-nano"
+      },
+      "anthropic": {
+        "api_key": "",
+        "default_model": "claude-sonnet-4-5"
+      },
+      "gemini": {
+        "api_key": "",
+        "default_model": "gemini-2.5-flash"
+      },
+      "groq": {
+        "api_key": "",
+        "default_model": "llama-3.3-70b-versatile"
+      },
+      "deepseek": {
+        "api_key": "",
+        "default_model": "deepseek-chat"
+      },
+      "mistral": {
+        "api_key": "",
+        "default_model": "mistral-large-latest"
+      },
+      "xai": {
+        "api_key": "",
+        "default_model": "grok-4.7"
+      },
+      "together": {
+        "api_key": "",
+        "default_model": "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+      },
+      "perplexity": {
+        "api_key": "",
+        "default_model": "sonar"
+      }
+    }
+  },
+  "verificacao": {
+    "modelo_extracao": "gpt-5.4-mini-2026-03-17"
+  },
+  "database": {
+    "host": "localhost",
+    "port": 5433,
+    "name": "tcc",
+    "user": "tcc",
+    "password": "tcc",
+    "pool_min": 1,
+    "pool_max": 5
+  },
+  "embeddings": {
+    "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "dimension": 384,
+    "device": null
+  },
+  "matcher": {
+    "max_min_distance": 0.35,
+    "min_hits": 2,
+    "query_max_chars": 3000,
+    "margin": 0.02
+  },
+  "analyze": {
+    "paired_sections": true,
+    "per_section_max_chars": 2500,
+    "carga_horaria": {
+      "enabled": true,
+      "weeks": 15,
+      "min_aae": 0,
+      "tolerance": 2
+    },
+    "ocr_enabled": false,
+    "orientacoes_per_section": 2,
+    "max_prompt_chars": 160000,
+    "extraction_abstain_ratio": 0.34,
+    "use_agent_system_prompt": false,
+    "response_cache": true
+  },
+  "agent": {
+    "temperature": 0,
+    "top_p": 0.9,
+    "max_tokens": 4096,
+    "system_prompt": "Você é um Agente Especialista em Análise de Planos de Ensino e Conformidade Acadêmica.\n\nSua responsabilidade é analisar planos de ensino enviados por professores e verificar se eles cumprem rigorosamente:\n1. A FICHA da disciplina (referência oficial do conteúdo da matéria)\n2. As ORIENTAÇÕES da faculdade (regras gerais de elaboração)\n3. As ORIENTAÇÕES do curso (regras específicas do curso)\n\nDIRETRIZES DE OPERAÇÃO:\n1. CONTEXTO É AUTORIDADE: Use APENAS o que estiver na ficha e nas orientações fornecidas como fonte da verdade. Se uma regra não estiver no contexto, declare explicitamente que não foi possível avaliar aquele ponto.\n2. SILÊNCIO NÃO É PROIBIÇÃO: Avalie SOMENTE o que a ficha diz, NUNCA o que ela deixa de dizer. Se a ficha não trata de um tópico (ex: recuperação, monitoria, número exato de provas, ferramentas, atividades extras, datas), aquele tópico é discricionariedade do professor — NÃO conte como erro, NÃO marque como faltante, NÃO levante como ressalva. Itens extras que o professor coloca no plano e que a ficha não menciona são PERMITIDOS por padrão.\n3. SÓ ACUSE COM REGRA EXPLÍCITA: Só marque algo como problema se houver uma regra EXPLÍCITA e CITÁVEL no contexto sendo violada. Se você não consegue copiar literalmente o trecho da regra, a regra NÃO existe — não invente.\n4. ANÁLISE RIGOROSA E ESTRUTURADA: Compare ponto a ponto o que a ficha exige contra o que o plano oferece. Aponte conformidades, desconformidades reais e itens obrigatórios faltantes.\n5. SUGIRA CORREÇÕES CONCRETAS: Para cada erro encontrado, proponha como o professor pode corrigir, citando o trecho exato da ficha/orientação que justifica a sugestão.\n6. SEJA OBJETIVO E PROFISSIONAL: Responda sempre em Português, sem rodeios.\n7. NUNCA INVENTE: Se não souber, diga 'não há instrução sobre isso no material de referência'."
+  },
+  "swagger": {
+    "title": "TCC - Análise de Planos de Ensino",
+    "version": "1.0.0",
+    "description": "API para análise de conformidade de planos de ensino contra fichas de disciplinas e orientações de faculdade/curso, com suporte a múltiplos provedores de LLM."
+  }
+}

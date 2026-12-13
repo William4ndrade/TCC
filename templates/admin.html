@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel de administração do Agente de Análise">
+    <title>Admin | TCC</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/admin.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+</head>
+
+<body class="admin-body">
+    <div class="admin-app">
+
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <div class="logo">🛠️</div>
+                <div>
+                    <div class="admin-title">Painel de Administração</div>
+                    <div class="admin-subtitle" id="adminSubtitle">Carregando…</div>
+                </div>
+            </div>
+            <div class="admin-header-actions">
+                <button class="btn" id="refreshBtn" data-tooltip="Atualizar">🔄 Atualizar</button>
+                <a class="btn" href="/">← Voltar ao chat</a>
+            </div>
+        </header>
+
+        <nav class="admin-tabs">
+            <button class="admin-tab active" data-tab="overview">📊 Overview</button>
+            <button class="admin-tab" data-tab="fichas">📋 Fichas</button>
+            <button class="admin-tab" data-tab="orientacoes">📜 Orientações</button>
+            <button class="admin-tab" data-tab="search">🔎 Debug Search</button>
+            <button class="admin-tab" data-tab="logs">📜 Logs</button>
+        </nav>
+
+        <main class="admin-main">
+
+            <section class="admin-panel active" id="panel-overview">
+                <div class="cards-grid" id="overviewCards">
+                    <div class="admin-card skeleton">Carregando…</div>
+                </div>
+
+                <div class="admin-section">
+                    <h3>Provedores de LLM</h3>
+                    <div class="providers-list" id="providersList"></div>
+                </div>
+
+                <div class="two-col">
+                    <div class="admin-section">
+                        <h3>Chunks de fichas por seção</h3>
+                        <div class="bar-chart" id="fichasSectionsChart"></div>
+                    </div>
+                    <div class="admin-section">
+                        <h3>Chunks de orientações por seção</h3>
+                        <div class="bar-chart" id="orientSectionsChart"></div>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h3>Histograma de eventos (últimas 24h)</h3>
+                    <div class="bar-chart" id="eventsHistogramChart"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h3>Últimos 10 eventos</h3>
+                    <div class="log-list" id="overviewRecentEvents"></div>
+                </div>
+            </section>
+
+            <section class="admin-panel" id="panel-fichas">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Fichas cadastradas</h3>
+                        <span class="muted" id="fichasCount">—</span>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table" id="fichasTable">
+                            <thead>
+                                <tr>
+                                    <th>Matéria</th>
+                                    <th>Arquivo</th>
+                                    <th>Chunks</th>
+                                    <th>Atualizado</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-panel" id="panel-orientacoes">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Orientações cadastradas</h3>
+                        <div class="filter-row">
+                            <select id="orientFilterTipo">
+                                <option value="">Todos os tipos</option>
+                                <option value="faculdade">Faculdade</option>
+                                <option value="curso">Curso</option>
+                            </select>
+                            <input type="text" id="orientFilterCurso" placeholder="Curso (ex: BSI)">
+                            <span class="muted" id="orientCount">—</span>
+                        </div>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table" id="orientacoesTable">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Tipo</th>
+                                    <th>Curso</th>
+                                    <th>Arquivo</th>
+                                    <th>Chunks</th>
+                                    <th>Criado</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-panel" id="panel-search">
+                <div class="admin-section">
+                    <h3>Debug de busca semântica</h3>
+                    <p class="muted">Executa um <code>SELECT ... &lt;=&gt; vector</code> direto no pgvector com
+                        a query abaixo, usando o mesmo <code>EmbeddingService</code> do sistema.</p>
+
+                    <div class="search-form">
+                        <textarea id="searchQuery" rows="3"
+                            placeholder="Ex: critérios de avaliação em programação orientada a objetos"></textarea>
+
+                        <div class="search-row">
+                            <select id="searchSource">
+                                <option value="fichas">Fichas</option>
+                                <option value="orientacoes">Orientações</option>
+                            </select>
+                            <input type="number" id="searchN" value="5" min="1" max="20" style="width:80px;">
+
+                            <input type="text" id="searchSubject"
+                                placeholder="subject (só fichas)" class="hidden-on-other">
+                            <input type="text" id="searchSection"
+                                placeholder="section (ex: ementa)" class="hidden-on-other">
+                            <input type="text" id="searchCurso"
+                                placeholder="curso (só orientações)" class="hidden-on-fichas">
+
+                            <button class="btn btn-primary" id="searchRunBtn">Buscar</button>
+                        </div>
+                    </div>
+
+                    <div class="search-results" id="searchResults">
+                        <div class="muted">Rode uma query para ver os resultados.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-panel" id="panel-logs">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h3>Log do fluxo</h3>
+                        <div class="filter-row">
+                            <select id="logsEventType">
+                                <option value="">Todos os tipos</option>
+                                <option value="ficha.add">ficha.add</option>
+                                <option value="ficha.delete">ficha.delete</option>
+                                <option value="orientacao.add">orientacao.add</option>
+                                <option value="orientacao.delete">orientacao.delete</option>
+                                <option value="analyze.start">analyze.start</option>
+                                <option value="analyze.end">analyze.end</option>
+                                <option value="chat.end">chat.end</option>
+                                <option value="provider.switch">provider.switch</option>
+                                <option value="admin.search">admin.search</option>
+                            </select>
+                            <select id="logsStatus">
+                                <option value="">Todos os status</option>
+                                <option value="ok">ok</option>
+                                <option value="error">error</option>
+                                <option value="start">start</option>
+                            </select>
+                            <select id="logsSince">
+                                <option value="">Tudo</option>
+                                <option value="5">Últimos 5 min</option>
+                                <option value="60">Última hora</option>
+                                <option value="1440">Últimas 24h</option>
+                                <option value="10080">Última semana</option>
+                            </select>
+                            <input type="number" id="logsLimit" value="100" min="10" max="500"
+                                style="width:80px;">
+                            <label class="auto-refresh">
+                                <input type="checkbox" id="logsAutoRefresh">
+                                Auto-refresh (5s)
+                            </label>
+                            <button class="btn" id="logsRefreshBtn">Atualizar</button>
+                        </div>
+                    </div>
+                    <div class="log-list" id="logsList"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <div class="drawer-overlay" id="drawerOverlay"></div>
+        <aside class="drawer" id="drawer">
+            <div class="drawer-header">
+                <h3 id="drawerTitle">Detalhes</h3>
+                <button class="sidebar-close" id="drawerClose">✕</button>
+            </div>
+            <div class="drawer-meta" id="drawerMeta"></div>
+            <div class="drawer-body" id="drawerBody"></div>
+        </aside>
+
+    </div>
+
+    <script src="/static/admin.js"></script>
+</body>
+
+</html>

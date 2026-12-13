@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de planos | TCC</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography,forms"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } } };
+</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+    <style type="text/tailwindcss">
+        @layer base { body { @apply bg-zinc-50 text-zinc-900 antialiased; } }
+        @layer components {
+            .btn { @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium text-zinc-700 whitespace-nowrap shrink-0
+                          bg-white border border-zinc-200 hover:bg-zinc-50 transition disabled:opacity-50 disabled:cursor-not-allowed; }
+            .btn-primary { @apply bg-zinc-900 text-white border-zinc-900 hover:bg-zinc-800; }
+            .field { @apply text-sm rounded-md border-zinc-200 focus:border-zinc-400 focus:ring-zinc-200; }
+            .card { @apply bg-white border border-zinc-200 rounded-xl; }
+            .pill { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap; }
+            .st-problema { @apply bg-red-50 text-red-700 ring-1 ring-red-200; }
+            .st-observacao { @apply bg-amber-50 text-amber-800 ring-1 ring-amber-200; }
+            .st-conforme { @apply bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200; }
+            .st-nao_medivel { @apply bg-zinc-100 text-zinc-600 ring-1 ring-zinc-200; }
+            .quote { @apply text-xs text-zinc-600 border-l-2 border-zinc-200 pl-2 mt-1 whitespace-pre-line; }
+            .tab { @apply px-2.5 py-2 text-sm whitespace-nowrap font-medium text-zinc-500 border-b-2 border-transparent hover:text-zinc-800; }
+            .tab.ativo { @apply text-zinc-900 border-zinc-900; }
+            .chip { @apply px-2.5 py-1 rounded-full text-xs font-medium border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 cursor-pointer select-none; }
+            .chip.ativo { @apply bg-zinc-900 text-white border-zinc-900; }
+            .celula { @apply w-full h-8 rounded-md text-xs font-semibold flex items-center justify-center cursor-pointer transition hover:ring-2 hover:ring-zinc-300; }
+            .kpi { @apply card px-4 py-3; }
+        }
+        @media print {
+            header, #painelEnvio, #filtros, .no-print { display: none !important; }
+            details { display: block; }
+            details > summary { list-style: none; }
+            .card { break-inside: avoid; }
+        }
+</style>
+</head>
+
+<body>
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-zinc-200">
+        <div class="flex items-center justify-between gap-3 px-4 sm:px-6 h-14 max-w-6xl mx-auto">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="text-lg shrink-0">✅</div>
+                <div class="min-w-0">
+                    <div class="font-semibold text-sm truncate">Verificação de planos</div>
+                    <div class="hidden md:block text-[11px] text-zinc-500 truncate">A IA extrai os fatos; as regras são aplicadas por código, com a norma citada</div>
+                </div>
+            </div>
+            <nav class="flex items-center gap-1 shrink-0">
+                <button class="tab ativo" data-aba="verificar">Verificar</button>
+                <button class="tab" data-aba="catalogo">Regras</button>
+                <a class="btn ml-1" href="/" title="Agente">🤖<span class="hidden sm:inline">Agente</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+        <section data-painel="verificar" class="space-y-5">
+            <details id="painelEnvio" class="card" open>
+                <summary class="px-5 py-3 cursor-pointer select-none flex items-center justify-between">
+                    <span class="font-semibold text-sm">Nova verificação ou abrir relatório</span>
+                    <span class="text-xs text-zinc-500" id="resumoAberto"></span>
+                </summary>
+                <div class="grid lg:grid-cols-3 gap-5 px-5 pb-5">
+                    <div class="lg:col-span-2">
+                        <label id="zona" for="arquivos"
+                            class="flex flex-col items-center justify-center gap-1 h-36 rounded-lg border-2 border-dashed border-zinc-300 bg-zinc-50 hover:bg-zinc-100 cursor-pointer text-center transition">
+                            <span class="text-2xl">📄</span>
+                            <span class="text-sm font-medium">Arraste os PDFs aqui ou clique para escolher</span>
+                            <span class="text-xs text-zinc-500">Envie os planos do semestre juntos: o atendimento de cada docente é somado entre as disciplinas dele</span>
+                        </label>
+                        <input type="file" id="arquivos" accept="application/pdf" multiple class="hidden">
+                        <ul id="listaArquivos" class="mt-3 space-y-1 max-h-48 overflow-auto"></ul>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="text-sm">Semestre
+                                <input type="text" id="semestre" value="2024/2" class="field w-full mt-1" placeholder="AAAA/S">
+                            </label>
+                            <label class="text-sm">Curso
+                                <input type="text" id="curso" value="BSI" class="field w-full mt-1">
+                            </label>
+                        </div>
+                        <label class="text-sm flex items-center gap-2">
+                            <input type="checkbox" id="links" checked class="rounded border-zinc-300"> Testar links da bibliografia
+                        </label>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="btn btn-primary" id="verificar">Verificar planos</button>
+                            <label class="btn cursor-pointer" title="Abrir um relatório .json do seu computador">
+                                📂 Abrir arquivo
+                                <input type="file" id="abrirJson" accept="application/json,.json" class="hidden">
+                            </label>
+                        </div>
+                        <label class="text-sm block">Relatórios de lote salvos
+                            <select id="salvos" class="field w-full mt-1"><option value="">— escolher —</option></select>
+                        </label>
+                        <div id="progresso" class="hidden">
+                            <div class="flex justify-between text-xs text-zinc-500 mb-1">
+                                <span id="progressoTexto"></span><span id="progressoPct"></span>
+                            </div>
+                            <div class="h-2 rounded-full bg-zinc-100 overflow-hidden">
+                                <div id="progressoBarra" class="h-full bg-zinc-900 transition-all" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <div id="resultado" class="hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div id="tituloRelatorio" class="text-sm text-zinc-600"></div>
+                    <div class="flex gap-2 no-print">
+                        <button class="btn" id="exportarCsv">⬇ CSV</button>
+                        <button class="btn" id="exportarJson">⬇ JSON</button>
+                        <button class="btn" onclick="window.print()">Imprimir</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="kpis"></div>
+
+                <div class="grid lg:grid-cols-2 gap-5 [&>*]:min-w-0">
+                    <div class="card p-4">
+                        <div class="font-semibold text-sm">Onde estão os problemas</div>
+                        <div class="text-xs text-zinc-500 mb-3">Planos afetados por critério · clique para filtrar</div>
+                        <div id="porCriterio" class="space-y-2"></div>
+                        <div class="flex flex-wrap gap-2 mt-3 text-[11px] text-zinc-500">
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block"></i>com problema</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></i>só observação</span>
+                        </div>
+                    </div>
+                    <div class="card p-4">
+                        <div class="font-semibold text-sm">Planos</div>
+                        <div class="text-xs text-zinc-500 mb-3">Ordenados por número de problemas · clique para abrir</div>
+                        <div id="porPlano" class="divide-y divide-zinc-100 lg:max-h-[460px] lg:overflow-auto"></div>
+                    </div>
+                </div>
+
+                <div id="filtros" class="card p-3 flex flex-wrap items-center gap-2">
+                    <input type="search" id="busca" placeholder="Buscar em planos, mensagens e trechos…" class="field w-64">
+                    <span class="chip ativo" data-status="problema">Problemas</span>
+                    <span class="chip ativo" data-status="observacao">Observações</span>
+                    <span class="chip" data-status="nao_medivel">Não medidos</span>
+                    <span class="chip" data-status="conforme">Conformes</span>
+                    <select id="filtroCriterio" class="field"><option value="">Todos os critérios</option></select>
+                    <button class="btn ml-auto" id="limparFiltros">Limpar filtros</button>
+                    <button class="btn" id="expandir">Expandir todos</button>
+                </div>
+
+                <div id="relatorios" class="space-y-3 scroll-mt-20"></div>
+                <div id="falhas" class="hidden card p-4 text-sm text-red-700"></div>
+            </div>
+        </section>
+
+        <section data-painel="catalogo" class="hidden space-y-3">
+            <div class="card p-4 text-sm text-zinc-600">
+                Cada regra cita o trecho literal da norma. O cadastro só aceita um parâmetro numérico
+                (pontos, horas, datas) se ele aparecer nesse trecho. <b>Problema</b> reprova o critério;
+                <b>observação</b> aparece no relatório sem reprovar.
+            </div>
+            <div class="flex gap-2 items-center">
+                <select id="catalogoSemestre" class="field"></select>
+                <span class="text-xs text-zinc-500" id="catalogoResumo"></span>
+            </div>
+            <div id="catalogo" class="grid md:grid-cols-2 gap-3"></div>
+        </section>
+    </main>
+
+    <script>
+
+        const el = (tag, cls, texto) => {
+            const n = document.createElement(tag);
+            if (cls) n.className = cls;
+            if (texto !== undefined && texto !== null) n.textContent = texto;
+            return n;
+        };
+        const $ = id => document.getElementById(id);
+
+        const CURTO = {
+            "Modelo do Plano": "Modelo", "Identificação": "Identificação", "Ementa": "Ementa",
+            "Justificativa": "Justificativa", "Objetivos": "Objetivos", "Programa": "Programa",
+            "Metodologia (organização das aulas)": "Carga horária", "Metodologia (Cronograma)": "Cronograma",
+            "Metodologia (TDIC)": "TDIC", "Metodologia (Atendimento)": "Atendimento",
+            "Avaliação (atividades avaliativas)": "Avaliações", "Avaliação (recuperação de aprendizagem)": "Recuperação",
+            "Bibliografia": "Bibliografia",
+        };
+        const ORDEM = Object.keys(CURTO);
+        const ROTULO = { problema: "Problema", observacao: "Observação", conforme: "Conforme", nao_medivel: "Não medido" };
+
+        let relatorios = [];
+        let falhas = {};
+        const filtro = { status: new Set(["problema", "observacao"]), criterio: "", busca: "", plano: "" };
+
+        function tipoDe(a) {
+            if (a.status === "problema") return a.gravidade === "observacao" ? "observacao" : "problema";
+            return a.status;
+        }
+
+        function normalizar(rel) {
+            const itens = (rel.achados || []).map(a => ({ ...a, tipo: tipoDe(a) }));
+            return { ...rel, itens, fatos: undefined };
+        }
+
+        function carregar(lista, falhasNovas, origem) {
+            relatorios = lista.map(normalizar)
+                .sort((a, b) => contar(b, "problema") - contar(a, "problema")
+                    || contar(b, "observacao") - contar(a, "observacao") || a.arquivo.localeCompare(b.arquivo));
+            falhas = falhasNovas || {};
+            const criterios = [...new Set(relatorios.flatMap(r => r.itens.map(i => i.criterio)))]
+                .sort((a, b) => (ORDEM.indexOf(a) + 99 * (ORDEM.indexOf(a) < 0)) - (ORDEM.indexOf(b) + 99 * (ORDEM.indexOf(b) < 0)));
+            const sel = $("filtroCriterio");
+            sel.replaceChildren(el("option", null, "Todos os critérios"));
+            sel.firstChild.value = "";
+            criterios.forEach(c => { const o = el("option", null, CURTO[c] || c); o.value = c; sel.append(o); });
+
+            const semestres = [...new Set(relatorios.map(r => r.semestre).filter(Boolean))];
+            if (semestres.length === 1) $("semestre").value = semestres[0];
+            const titulo = `${origem || "Verificação"} · ${relatorios.length} planos` + (semestres.length ? ` · ${semestres.join(", ")}` : "");
+            $("tituloRelatorio").textContent = titulo;
+            $("resumoAberto").textContent = titulo;
+            $("painelEnvio").open = false;
+            Object.assign(filtro, { status: new Set(["problema", "observacao"]), criterio: "", busca: "", plano: "" });
+            sincronizarChips();
+            $("resultado").classList.remove("hidden");
+            renderTudo();
+        }
+
+        const contar = (r, tipo) => r.itens.filter(i => i.tipo === tipo).length;
+
+        function vereditoPlano(r) {
+            const n = contar(r, "problema");
+            let veredito = r.veredito, semMedida = r.criterios_sem_medida, nadaMedido = r.nada_medido;
+            if (!veredito) {
+                const medidos = new Set(r.itens.filter(i => i.tipo !== "nao_medivel").map(i => i.criterio));
+                semMedida = [...new Set(r.itens.map(i => i.criterio))].filter(c => !medidos.has(c));
+                nadaMedido = !medidos.size;
+                veredito = (n || semMedida.length || !r.itens.length) ? "nao_ok" : "ok";
+            }
+            if (veredito === "ok") return { cls: "st-conforme", curto: "Aprovado", longo: "Aprovado" };
+            if (n) return { cls: "st-problema", curto: "Pendente", longo: `Pendente · ${n} problema${n > 1 ? "s" : ""}` };
+            const texto = nadaMedido ? "Pendente (nada medido)"
+                : `Pendente (${(semMedida || []).length} critério${(semMedida || []).length > 1 ? "s" : ""} sem medida)`;
+            return { cls: "st-nao_medivel", curto: texto, longo: texto };
+        }
+
+        function renderTudo() {
+            renderKpis();
+            renderPorCriterio();
+            renderPorPlano();
+            renderRelatorios();
+            const f = $("falhas");
+            const nomes = Object.keys(falhas);
+            f.classList.toggle("hidden", !nomes.length);
+            f.replaceChildren(el("div", "font-semibold mb-1", `${nomes.length} arquivo(s) não verificados`),
+                ...nomes.map(n => el("div", null, `${n}: ${falhas[n]}`)));
+        }
+
+        function renderKpis() {
+            const tot = t => relatorios.reduce((s, r) => s + contar(r, t), 0);
+            const comProblema = relatorios.filter(r => contar(r, "problema")).length;
+            const dados = [
+                ["Planos com problema", `${comProblema}/${relatorios.length}`,
+                    relatorios.length ? `${Math.round(100 * comProblema / relatorios.length)}% dos planos` : "", "text-red-700"],
+                ["Problemas", tot("problema"), "reprovam o critério", "text-red-700"],
+                ["Observações", tot("observacao"), "não reprovam", "text-amber-700"],
+                ["Não medidos", tot("nao_medivel"), "conferir à mão", "text-zinc-700"],
+            ];
+            $("kpis").replaceChildren(...dados.map(([rot, val, sub, cor]) => {
+                const k = el("div", "kpi");
+                k.append(el("div", "text-xs text-zinc-500", rot), el("div", `text-2xl font-semibold ${cor}`, String(val)),
+                    el("div", "text-[11px] text-zinc-400", sub));
+                return k;
+            }));
+        }
+
+        function renderPorCriterio() {
+            const total = relatorios.length || 1;
+            const linhas = [...new Set(relatorios.flatMap(r => r.itens.map(i => i.criterio)))].map(c => {
+                const pr = relatorios.filter(r => r.itens.some(i => i.criterio === c && i.tipo === "problema")).length;
+                const ob = relatorios.filter(r => !r.itens.some(i => i.criterio === c && i.tipo === "problema")
+                    && r.itens.some(i => i.criterio === c && i.tipo === "observacao")).length;
+                return { c, pr, ob };
+            }).filter(l => l.pr || l.ob).sort((a, b) => b.pr - a.pr || b.ob - a.ob);
+            $("porCriterio").replaceChildren(...linhas.map(({ c, pr, ob }) => {
+                const linha = el("button", "w-full text-left group");
+                const topo = el("div", "flex flex-wrap justify-between gap-x-2 text-xs mb-0.5");
+                topo.append(el("span", "font-medium group-hover:underline", CURTO[c] || c),
+                    el("span", "text-zinc-500", [pr && `${pr} com problema`, ob && `${ob} com observação`].filter(Boolean).join(" · ")));
+                const barra = el("div", "h-2 rounded-full bg-zinc-100 overflow-hidden flex");
+                const a = el("div", "bg-red-500 h-full"); a.style.width = `${100 * pr / total}%`;
+                const b = el("div", "bg-amber-400 h-full"); b.style.width = `${100 * ob / total}%`;
+                barra.append(a, b);
+                linha.append(topo, barra);
+                linha.onclick = () => focar("", c);
+                return linha;
+            }));
+            if (!linhas.length) $("porCriterio").append(el("div", "text-sm text-zinc-500", "Nenhum problema ou observação."));
+        }
+
+        function renderPorPlano() {
+            $("porPlano").replaceChildren(...relatorios.map(r => {
+                const linha = el("button", "w-full text-left px-1 py-2 hover:bg-zinc-50 rounded");
+                const topo = el("div", "flex items-center justify-between gap-2 min-w-0");
+                const nome = el("span", "text-sm font-medium truncate min-w-0 flex-1", r.arquivo.replace(/\.pdf$/i, ""));
+                nome.title = r.arquivo;
+                topo.append(nome);
+                const v = vereditoPlano(r);
+                topo.append(el("span", `pill ${v.cls}`, v.longo));
+                linha.append(topo);
+                const chips = el("div", "flex flex-wrap gap-1 mt-1");
+                const porTipo = t => [...new Set(r.itens.filter(i => i.tipo === t).map(i => i.criterio))];
+                porTipo("problema").forEach(c => chips.append(el("span", "pill st-problema !text-[10px]", CURTO[c] || c)));
+                porTipo("observacao").filter(c => !porTipo("problema").includes(c))
+                    .forEach(c => chips.append(el("span", "pill st-observacao !text-[10px]", CURTO[c] || c)));
+                if (chips.childNodes.length) linha.append(chips);
+                linha.onclick = () => focar(r.arquivo, "");
+                return linha;
+            }));
+        }
+
+        function focar(arquivo, criterio) {
+            filtro.plano = arquivo;
+            filtro.criterio = criterio;
+            filtro.status = arquivo ? new Set(["problema", "observacao", "nao_medivel", "conforme"])
+                                    : new Set(["problema", "observacao"]);
+            $("filtroCriterio").value = criterio;
+            sincronizarChips();
+            renderRelatorios(true);
+            $("relatorios").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function passa(item, rel) {
+            if (!filtro.status.has(item.tipo)) return false;
+            if (filtro.criterio && item.criterio !== filtro.criterio) return false;
+            if (filtro.busca) {
+                const alvo = [rel.arquivo, item.criterio, item.titulo, item.mensagem,
+                    ...(item.evidencias || []).map(e => e.trecho)].join(" ").toLowerCase();
+                if (!alvo.includes(filtro.busca)) return false;
+            }
+            return true;
+        }
+
+        function itemAchado(item) {
+            const box = el("div", "py-3 border-t border-zinc-100 first:border-t-0 flex items-start gap-3");
+            box.append(el("span", `pill st-${item.tipo} mt-0.5`, ROTULO[item.tipo]));
+            const texto = el("div", "text-sm min-w-0 flex-1");
+            const titulo = el("div", "font-medium");
+            titulo.append(el("span", "text-zinc-500", `${CURTO[item.criterio] || item.criterio} · `), el("span", null, item.titulo));
+            texto.append(titulo, el("div", "text-zinc-700 mt-0.5", item.mensagem));
+
+            for (const ev of (item.evidencias || []).filter(e => (e.trecho || "").trim().length >= 8).slice(0, 3)) {
+                texto.append(el("div", "quote", `Plano${ev.pagina ? `, p. ${ev.pagina}` : ""}: “${(ev.trecho || "").slice(0, 300)}”`));
+            }
+            const fonte = (item.fontes || [])[0];
+            if (fonte && item.tipo !== "conforme") {
+                const d = el("details", "mt-1");
+                d.append(el("summary", "text-xs text-zinc-500 cursor-pointer", `Norma: ${fonte.titulo}`));
+                d.append(el("div", "quote italic", `“${fonte.quote}”`));
+                texto.append(d);
+            }
+            box.append(texto);
+            return box;
+        }
+
+        function renderRelatorios(abrir) {
+            const saida = $("relatorios");
+            saida.replaceChildren();
+            let mostrados = 0;
+            for (const r of relatorios) {
+                if (filtro.plano && r.arquivo !== filtro.plano) continue;
+                const itens = r.itens.filter(i => passa(i, r));
+                if (!itens.length && (filtro.busca || filtro.criterio || filtro.plano)) continue;
+                mostrados++;
+                const card = el("details", "card group");
+                if (abrir || filtro.plano) card.open = true;
+                const cab = el("summary", "px-4 py-3 flex flex-wrap items-center gap-3 justify-between cursor-pointer list-none");
+                const tit = el("div", "min-w-0");
+                tit.append(el("div", "font-semibold text-sm truncate", r.arquivo),
+                    el("div", "text-xs text-zinc-500",
+                        `Docente: ${r.docente || "não identificado"} · Ficha: ${r.ficha || "não cadastrada"} · Semestre: ${r.semestre || "?"}`));
+                const nums = el("div", "flex gap-1.5 items-center");
+                [["problema", "problemas"], ["observacao", "observações"], ["nao_medivel", "não medidos"]].forEach(([t, rot]) => {
+                    const n = contar(r, t);
+                    if (n) nums.append(el("span", `pill st-${t}`, `${n} ${rot}`));
+                });
+                const v = vereditoPlano(r);
+                nums.prepend(el("span", `pill ${v.cls}`, v.curto));
+                nums.append(el("span", "text-zinc-400 text-xs group-open:rotate-90 transition", "▶"));
+                cab.append(tit, nums);
+                card.append(cab);
+                const corpo = el("div", "px-4 pb-2 border-t border-zinc-100");
+                const ordem = { problema: 0, observacao: 1, nao_medivel: 2, conforme: 3 };
+                itens.sort((a, b) => ordem[a.tipo] - ordem[b.tipo] || ORDEM.indexOf(a.criterio) - ORDEM.indexOf(b.criterio))
+                    .forEach(i => corpo.append(itemAchado(i)));
+                if (!itens.length) corpo.append(el("div", "py-3 text-sm text-zinc-500", "Nenhum achado com os filtros atuais."));
+                card.append(corpo);
+                saida.append(card);
+            }
+            if (!mostrados) saida.append(el("div", "card p-6 text-center text-sm text-zinc-500", "Nenhum plano corresponde aos filtros."));
+            if (filtro.plano) {
+                const aviso = el("div", "text-xs text-zinc-500 flex items-center gap-2");
+                aviso.append(el("span", null, `Mostrando só ${filtro.plano}.`));
+                const b = el("button", "underline", "Mostrar todos");
+                b.onclick = () => { filtro.plano = ""; renderRelatorios(); };
+                aviso.append(b);
+                saida.prepend(aviso);
+            }
+        }
+
+        function sincronizarChips() {
+            document.querySelectorAll(".chip").forEach(c => c.classList.toggle("ativo", filtro.status.has(c.dataset.status)));
+        }
+
+        let selecionados = [];
+        function renderLista() {
+            $("listaArquivos").replaceChildren(...selecionados.map((f, i) => {
+                const li = el("li", "flex items-center justify-between gap-2 text-xs bg-zinc-50 rounded px-2 py-1");
+                li.dataset.nome = f.name;
+                li.append(el("span", "truncate", f.name), el("span", "estado text-zinc-400", "aguardando"));
+                const x = el("button", "text-zinc-400 hover:text-red-600", "✕");
+                x.title = "Remover";
+                x.onclick = () => { selecionados.splice(i, 1); renderLista(); };
+                li.append(x);
+                return li;
+            }));
+        }
+        function adicionar(files) {
+            const novos = [...files].filter(f => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"));
+            const nomes = new Set(selecionados.map(f => f.name));
+            selecionados.push(...novos.filter(f => !nomes.has(f.name)));
+            renderLista();
+        }
+        $("arquivos").addEventListener("change", e => { adicionar(e.target.files); e.target.value = ""; });
+        const zona = $("zona");
+        ["dragenter", "dragover"].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.add("bg-zinc-100", "border-zinc-500"); }));
+        ["dragleave", "drop"].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.remove("bg-zinc-100", "border-zinc-500"); }));
+        zona.addEventListener("drop", e => adicionar(e.dataTransfer.files));
+
+        function estadoArquivo(nome, texto, cor) {
+            const li = [...$("listaArquivos").children].find(l => l.dataset.nome === nome);
+            if (li) { const s = li.querySelector(".estado"); s.textContent = texto; s.className = `estado ${cor || "text-zinc-500"}`; }
+        }
+        function progresso(feito, total, texto) {
+            $("progresso").classList.remove("hidden");
+            const pct = total ? Math.round(100 * feito / total) : 0;
+            $("progressoBarra").style.width = pct + "%";
+            $("progressoPct").textContent = pct + "%";
+            $("progressoTexto").textContent = texto;
+        }
+
+        async function verificarArquivo(arquivo, extra) {
+            const dados = new FormData();
+            dados.append("file", arquivo);
+            dados.append("semester", $("semestre").value.trim());
+            dados.append("course", $("curso").value.trim());
+            dados.append("conjunto", extra.conjunto);
+            if (extra.reusar) dados.append("reusar_fatos", "1");
+            if (extra.links) dados.append("check_links", "1");
+            const r = await fetch("/api/verify", { method: "POST", body: dados });
+            const corpo = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(corpo.error || `HTTP ${r.status}`);
+            return corpo;
+        }
+
+        $("verificar").addEventListener("click", async () => {
+            if (!selecionados.length) { progresso(0, 1, "Selecione ao menos um PDF."); return; }
+            const botao = $("verificar");
+            botao.disabled = true;
+            const conjunto = `interface ${new Date().toISOString()}`;
+            const links = $("links").checked;
+            const total = selecionados.length * 2;
+            let feito = 0;
+            const saida = [], erros = {};
+            try {
+
+                for (const f of selecionados) {
+                    estadoArquivo(f.name, "lendo…");
+                    progresso(feito, total, `Lendo ${f.name}`);
+                    try { await verificarArquivo(f, { conjunto }); estadoArquivo(f.name, "lido"); }
+                    catch (e) { erros[f.name] = e.message; estadoArquivo(f.name, "falhou", "text-red-600"); }
+                    progresso(++feito, total, `Lendo ${f.name}`);
+                }
+                for (const f of selecionados) {
+                    if (erros[f.name]) { progresso(++feito, total, ""); continue; }
+                    estadoArquivo(f.name, "verificando…");
+                    try {
+                        const rel = await verificarArquivo(f, { conjunto, reusar: true, links });
+                        saida.push(rel);
+                        const n = (rel.problemas || []).length;
+                        const semMedida = !n && rel.veredito === "nao_ok";
+                        estadoArquivo(f.name, n ? `${n} problema(s)` : semMedida ? "Pendente (sem medida)" : "sem problemas",
+                            n ? "text-red-600" : semMedida ? "text-zinc-600" : "text-emerald-600");
+                    } catch (e) { erros[f.name] = e.message; estadoArquivo(f.name, "falhou", "text-red-600"); }
+                    progresso(++feito, total, `Verificando ${f.name}`);
+                }
+                progresso(total, total, `Concluído: ${saida.length} verificados, ${Object.keys(erros).length} falha(s)`);
+                carregar(saida, erros, "Verificação desta sessão");
+            } finally { botao.disabled = false; }
+        });
+
+        function abrirDados(dados, nome) {
+            const mapa = dados.relatorios || dados;
+            const lista = Array.isArray(mapa) ? mapa : Object.entries(mapa)
+                .filter(([, v]) => v && Array.isArray(v.achados)).map(([k, v]) => ({ ...v, arquivo: v.arquivo || k }));
+            if (!lista.length) throw new Error("nenhum relatório no arquivo");
+            carregar(lista, dados.falhas, nome.replace(/\.json$/, ""));
+            progresso(1, 1, `Relatório aberto: ${nome} (${lista.length} planos)`);
+        }
+
+        (async () => {
+            const r = await fetch("/api/relatorios");
+            if (!r.ok) return;
+            const itens = await r.json();
+            itens.forEach(i => {
+                const o = el("option", null, `${i.nome} · ${new Date(i.modificado * 1000).toLocaleString("pt-BR")}`);
+                o.value = i.nome;
+                $("salvos").append(o);
+            });
+        })();
+        $("salvos").addEventListener("change", async e => {
+            if (!e.target.value) return;
+            progresso(0, 1, "Abrindo…");
+            try {
+                const r = await fetch(`/api/relatorios/${encodeURIComponent(e.target.value)}`);
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                abrirDados(await r.json(), e.target.value);
+            } catch (err) { progresso(0, 1, `Não foi possível abrir: ${err.message}`); }
+        });
+
+        $("abrirJson").addEventListener("change", async e => {
+            const arquivo = e.target.files[0];
+            if (!arquivo) return;
+            try {
+                const dados = JSON.parse(await arquivo.text());
+
+                abrirDados(dados, arquivo.name);
+            } catch (err) { progresso(0, 1, `Não foi possível abrir: ${err.message}`); }
+            e.target.value = "";
+        });
+
+        document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+            filtro.status.has(c.dataset.status) ? filtro.status.delete(c.dataset.status) : filtro.status.add(c.dataset.status);
+            sincronizarChips(); renderRelatorios();
+        }));
+        $("busca").addEventListener("input", e => { filtro.busca = e.target.value.trim().toLowerCase(); renderRelatorios(); });
+        $("filtroCriterio").addEventListener("change", e => { filtro.criterio = e.target.value; renderRelatorios(); });
+        $("limparFiltros").addEventListener("click", () => {
+            Object.assign(filtro, { status: new Set(["problema", "observacao"]), criterio: "", busca: "", plano: "" });
+            $("busca").value = ""; $("filtroCriterio").value = ""; sincronizarChips(); renderRelatorios();
+        });
+        let expandido = false;
+        $("expandir").addEventListener("click", () => {
+            expandido = !expandido;
+            document.querySelectorAll("#relatorios details.card").forEach(d => d.open = expandido);
+            $("expandir").textContent = expandido ? "Recolher todos" : "Expandir todos";
+        });
+
+        function baixar(nome, conteudo, tipo) {
+            const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+            const a = el("a"); a.href = url; a.download = nome; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        $("exportarCsv").addEventListener("click", () => {
+            const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+            const linhas = [["plano", "docente", "criterio", "verificacao", "tipo", "mensagem", "pagina", "trecho_plano", "norma"].join(";")];
+            relatorios.forEach(r => r.itens.forEach(i => linhas.push([r.arquivo, r.docente, i.criterio, i.titulo, ROTULO[i.tipo],
+                i.mensagem, i.evidencias?.[0]?.pagina, i.evidencias?.[0]?.trecho, i.fontes?.[0]?.titulo].map(esc).join(";"))));
+            baixar("verificacao_planos.csv", "﻿" + linhas.join("\n"), "text/csv;charset=utf-8");
+        });
+        $("exportarJson").addEventListener("click", () => {
+            const mapa = Object.fromEntries(relatorios.map(r => [r.arquivo, { ...r, achados: r.itens }]));
+            baixar("verificacao_planos.json", JSON.stringify({ relatorios: mapa, falhas }, null, 1), "application/json");
+        });
+
+        document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+            document.querySelectorAll(".tab").forEach(x => x.classList.toggle("ativo", x === t));
+            document.querySelectorAll("[data-painel]").forEach(p => p.classList.toggle("hidden", p.dataset.painel !== t.dataset.aba));
+            if (t.dataset.aba === "catalogo") carregarCatalogo();
+        }));
+
+        let catalogo = null;
+        async function carregarCatalogo() {
+            if (!catalogo) {
+                const r = await fetch("/api/verificacoes");
+                catalogo = r.ok ? await r.json() : [];
+                const semestres = [...new Set(catalogo.map(v => v.valid_from || "sem vigência"))].sort().reverse();
+                $("catalogoSemestre").replaceChildren(...semestres.map(s => { const o = el("option", null, s); o.value = s; return o; }));
+                $("catalogoSemestre").onchange = renderCatalogo;
+            }
+            renderCatalogo();
+        }
+        function renderCatalogo() {
+            const sem = $("catalogoSemestre").value;
+            const itens = catalogo.filter(v => (v.valid_from || "sem vigência") === sem)
+                .sort((a, b) => ORDEM.indexOf(a.criterio) - ORDEM.indexOf(b.criterio));
+            $("catalogoResumo").textContent = `${itens.length} regras · ${itens.filter(v => v.gravidade !== "observacao").length} reprovam · `
+                + (itens.every(v => v.reviewed) ? "revisadas" : "ainda não revisadas por humano");
+            $("catalogo").replaceChildren(...itens.map(v => {
+                const c = el("div", "card p-4 text-sm");
+                const topo = el("div", "flex items-start justify-between gap-2");
+                topo.append(el("div", "font-medium", v.titulo),
+                    el("span", `pill ${v.gravidade === "observacao" ? "st-observacao" : "st-problema"}`, v.gravidade === "observacao" ? "observação" : "problema"));
+                c.append(topo, el("div", "text-xs text-zinc-500 mt-0.5", `${CURTO[v.criterio] || v.criterio} · verificador ${v.verificador}`));
+                const params = v.parametros && Object.keys(v.parametros).length ? JSON.stringify(v.parametros) : "";
+                if (params) c.append(el("div", "text-[11px] font-mono text-zinc-500 mt-1 break-all", params.slice(0, 240)));
+                (v.fontes || []).slice(0, 2).forEach(f => c.append(el("div", "quote italic", `${f.titulo}: “${f.quote.slice(0, 260)}”`)));
+                return c;
+            }));
+        }
+</script>
+</body>
+
+</html>

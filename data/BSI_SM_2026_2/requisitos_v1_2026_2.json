@@ -1,0 +1,149 @@
+{
+  "descricao": "Requisitos do v1 (B2) para o conjunto de teste BSI Santa Mônica 2026/2 (pedido da Validação, 2026-11-11). Régua externa: os 15 critérios do checklist BSI-MC 2024/2, com vigência 2026/2 e campus Santa Mônica declarados; mesmas exclusões do catálogo da v2 (data/BSI_SM_2026_2/verificacoes_2026_2.json). Títulos: 'Checklist BSI-MC 2024/2 — <critério>'.",
+  "fontes_alias": {
+    "checklist": "78232719a895"
+  },
+  "comum": {
+    "course": "BSI",
+    "campus": "Santa Mônica",
+    "curriculum": null,
+    "valid_from": "2026/2",
+    "valid_to": "2026/2",
+    "reviewed": true,
+    "version": "2026/2 SM — régua externa BSI-MC 2024/2 (checklist), cópia de 2026-11-11"
+  },
+  "sha256_lista_canonica": "96f98bc292389ffacd60ce3aaaf389be92b7ae6cdeb42ef00044824fb5840b34",
+  "requisitos": [
+    {
+      "codigo": "avaliacao_atividades_avaliativas",
+      "criterio": "Avaliação (atividades avaliativas)",
+      "sections": [
+        "avaliacao"
+      ],
+      "quote": "O plano prevê a realização de, pelo menos, duas atividades avaliativas distintas dentro do semestre letivo? • Para cada atividade avaliativa deve-se apresentar, uma descrição contendo o tipo da atividade, a data e horário da aplicação, as formas de entrega e avaliação, e sua pontuação. • Também deve-se apresentar como será obtida a nota final do aluno, nos casos onde não for aplicar a soma simples das notas das avaliações."
+    },
+    {
+      "codigo": "avaliacao_recuperacao_de_aprendizagem",
+      "criterio": "Avaliação (recuperação de aprendizagem)",
+      "sections": [
+        "avaliacao"
+      ],
+      "quote": "O plano prevê a realização de, pelo menos, uma atividade de recuperação de aprendizagem dentro do semestre letivo? • Para cada atividade de recuperação deve-se apresentar, uma descrição contendo o tipo da atividade, a data e horário da aplicação, as formas de entrega e avaliação, e sua pontuação. • A recuperação deve ser assegurada aos alunos reprovados por nota. • Também deve-se apresentar como a(s) atividade(s) de recuperação será(ão) usada(s) no cálculo da nota final do aluno."
+    },
+    {
+      "codigo": "bibliografia_basica",
+      "criterio": "Bibliografia Básica",
+      "sections": [
+        "bibliografia"
+      ],
+      "quote": "O plano fornece os 3 títulos presentes na ficha da disciplina como bibliografia básica?"
+    },
+    {
+      "codigo": "bibliografia_complementar",
+      "criterio": "Bibliografia Complementar",
+      "sections": [
+        "bibliografia"
+      ],
+      "quote": "O plano fornece os 5 títulos presentes na ficha da disciplina como bibliografia complementar? Podem ser acrescentados outros títulos disponíveis aos alunos, mas os constantes nas fichas são obrigatórios."
+    },
+    {
+      "codigo": "bibliografia_digital_opcional",
+      "criterio": "Bibliografia Digital (Opcional)",
+      "sections": [
+        "bibliografia"
+      ],
+      "quote": "A bibliografia digital, quando fornecida, pode ser acessada gratuitamente ou por meio de plataforma digital com contrato vigente com a UFU?"
+    },
+    {
+      "codigo": "ementa",
+      "criterio": "Ementa",
+      "sections": [
+        "ementa"
+      ],
+      "quote": "O texto da ementa foi copiado da ficha da disciplina disponibilizada na página do curso?"
+    },
+    {
+      "codigo": "identificacao",
+      "criterio": "Identificação",
+      "sections": [
+        "identificacao"
+      ],
+      "quote": "A identificação está devidamente preenchida? • Componente curricular (nome da disciplina), unidade ofertante, código da disciplina, período/série, carga horária em horas efetivas do relógio (teórica, prática e total) e natureza (obrigatória ou optativa) são fornecidas em conformidade com a ficha da disciplina disponibilizada na página do curso. • O nome do(s) professor(es) e o ano/semestre letivo foram preenchidos."
+    },
+    {
+      "codigo": "justificativa",
+      "criterio": "Justificativa",
+      "sections": [
+        "justificativa"
+      ],
+      "quote": "A justificativa foi devidamente preenchida?"
+    },
+    {
+      "codigo": "metodologia_atendimento",
+      "criterio": "Metodologia (Atendimento)",
+      "sections": [
+        "metodologia"
+      ],
+      "quote": "O plano descreve como será o atendimento e comunicação com os discentes? • Deve estar reservada, pelo menos, uma hora relógio de atendimento presencial semanal. Além disso, deve-se especificar o dia(s) da semana, horário e local para o atendimento."
+    },
+    {
+      "codigo": "metodologia_cronograma",
+      "criterio": "Metodologia (Cronograma)",
+      "sections": [
+        "metodologia"
+      ],
+      "quote": "Apresenta o cronograma de atividades, descriminando o conteúdo abordado; a carga horária (em horas-aula) das atividades presenciais e extraclasse; e as datas e horários dessas atividades? • O total de horas-aula descritas no cronograma deve ser compatível com a carga horária (em horas-aula) da disciplina.",
+      "recorte": "sai o item 'As datas apresentadas no cronograma não podem coincidir com feriado ou ponto facultativo, bem como deve seguir a estratégia de reposição prevista no calendário acadêmico' (não há calendário de 2026/2; equivale a datas_calendario, desligada na v2)",
+      "quote_2024_2": "Apresenta o cronograma de atividades, descriminando o conteúdo abordado; a carga horária (em horas-aula) das atividades presenciais e extraclasse; e as datas e horários dessas atividades? • O total de horas-aula descritas no cronograma deve ser compatível com a carga horária (em horas-aula) da disciplina. • As datas apresentadas no cronograma não podem coincidir com feriado ou ponto facultativo, bem como deve seguir a estratégia de reposição prevista no calendário acadêmico."
+    },
+    {
+      "codigo": "metodologia_organizacao_das_aulas",
+      "criterio": "Metodologia (organização das aulas)",
+      "sections": [
+        "metodologia"
+      ],
+      "quote": "Apresenta a organização das aulas e atividades, indicando as técnicas de ensino e os recursos utilizados, bem como os dias da semana e horários das aulas presenciais",
+      "recorte": "saem a complementação da carga horária 'nos semestres com calendário reduzido' (equivale a integralizacao_carga_horaria, desligada na v2) e o item 'O horário das aulas deve estar de acordo com aquele divulgado na página do curso' (a grade de horários é de Monte Carmelo 2024/2; a v2 não tem verificação equivalente)",
+      "quote_2024_2": "Apresenta a organização das aulas e atividades, indicando as técnicas de ensino e os recursos utilizados, bem como os dias da semana e horários das aulas presenciais e, quando necessário, a descrição da estratégia para a complementação da carga horária mínima (atividades extras) nos semestres com calendário reduzido, ou seja, com menos de 18 dias letivos por dia da semana previsto para as aulas? • O horário das aulas deve estar de acordo com aquele divulgado na página do curso."
+    },
+    {
+      "codigo": "metodologia_tdic",
+      "criterio": "Metodologia (TDIC)",
+      "sections": [
+        "metodologia"
+      ],
+      "quote": "Descreve as TDIC (Tecnologia Digital de Informação e Comunicação) que serão utilizadas na disciplina, indicando a forma de acesso (ex: link e chave de inscrição) ou, pelo menos, descrevendo como será feita sua divulgação no início do semestre (ex: envio por e-mail)? • Se o plano não prevê TDIC, considerar o item como contemplado."
+    },
+    {
+      "codigo": "modelo_do_plano",
+      "criterio": "Modelo do Plano",
+      "sections": [
+        "identificacao"
+      ],
+      "quote": "O plano segue o modelo padrão definido pelo Colegiado do curso e disponibilizado no SEI?"
+    },
+    {
+      "codigo": "objetivos",
+      "criterio": "Objetivos",
+      "sections": [
+        "objetivos"
+      ],
+      "quote": "Os objetivos geral e específico foram preenchidos e estão em conformidade com o texto especificado na ficha da disciplina?"
+    },
+    {
+      "codigo": "programa",
+      "criterio": "Programa",
+      "sections": [
+        "programa"
+      ],
+      "quote": "O plano fornece o conteúdo programático? Lembrando que podem ser acrescentados tópicos adicionais, mas todos os tópicos constantes no programa da ficha da disciplina precisam estar presentes, mesmo que em ordem diferente."
+    }
+  ],
+  "excluidos": [
+    {
+      "codigo": "abnt_destaque_referencias",
+      "titulo": "Destaque tipográfico do título nas referências (ABNT NBR 6023 via guia SISBI/UFU)",
+      "motivo": "cita o guia SISBI/UFU (ABNT NBR 6023), fora do git; equivale a bibliografia_destaque, desligada na v2. Vigência aberta (2018/1 em diante, sem curso): num banco que o contenha, ele se aplicaria a 2026/2 e precisa ficar fora do conjunto de B2"
+    }
+  ]
+}
